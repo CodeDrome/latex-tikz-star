@@ -1,0 +1,129 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{parskip}
+
+\usetikzlibrary{math,calc}
+
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.5}
+
+
+\title{Drawing a Star with TikZ}
+is not
+\author{Chris Webb, LaTeX Snippets}
+\date{August 2025}
+
+\begin{document}
+
+\maketitle
+
+
+\tikzmath
+{
+    coordinate \centre, \p1, \p2, \p3, \p4, \p5, \hr, \hl;    
+    \centre = (16.0,16.0);
+    \radius = 15.0; 
+    % horizontal and vertical distances of points from centre   
+    \h1 = cos(18)*\radius;
+    \v1 = sin(18)*\radius;
+    \h2 = cos(54)*\radius;
+    \v2 = sin(54)*\radius;
+    % calculate point coordinates
+    \p1 = (\centre) + (0.0,\radius);
+    \p2 = (\centre) + (\h1, \v1);
+    \p3 = (\centre) + (\h2,-\v2);
+    \p4 = (\centre) + (-\h2,-\v2);
+    \p5 = (\centre) + (-\h1, \v1);
+    \hr = (\centre) + (\h1, 0.0);
+    \hl = (\centre) + (-\h2, 0.0);
+}
+
+\begin{center}
+    \begin{tikzpicture}[scale=0.4]
+        \draw(16,16)[gray] circle(15);
+        % what a star!
+        \draw[gray!75] (\p1) -- (\p3) -- (\p5) -- (\p2) -- (\p4) -- (\p1);
+        \node[anchor=south] at (\p1) {1};
+        \node[anchor=west] at (\p2) {2};
+        \node[anchor=north west] at (\p3) {3};
+        \node[anchor=north east] at (\p4) {4};
+        \node[anchor=east] at (\p5) {5};
+        % triangles for calculating point coordinates
+        \draw[green, very thick] (\centre) -- (\p2);
+        \draw[green, very thick] (\centre) -- (\hr);
+        \draw[green, very thick] (\hr) -- (\p2);
+        \draw[blue, very thick] (\centre) -- (\p4);
+        \draw[blue, very thick] (\centre) -- (\hl);
+        \draw[blue, very thick] (\hl) -- (\p4);
+        % calculations
+        \draw[opacity=0] (\centre) -- (\p2) node[midway, yshift=8pt,opacity=1] {r};
+        \draw[opacity=0] (\centre) -- (\hr) node[midway, yshift=-8pt,opacity=1] {cos(18)r};
+        \draw[opacity=0] (\p2) -- (\hr) node[midway, xshift=20pt,opacity=1] {sin(18)r};
+        \draw[opacity=0] (\centre) -- (\p4) node[midway, xshift=8pt,opacity=1] {r};
+        \draw[opacity=0] (\centre) -- (\hl) node[midway, yshift=8pt,opacity=1] {cos(54)r};
+        \draw[opacity=0] (\p4) -- (\hl) node[midway, xshift=-20pt,opacity=1] {sin(54)r};
+        % angles
+        \draw ($(\centre)+(3,0)$) arc (0:18:3);
+        \node[font={\tiny}] at ($(\centre)+(2.25,0.4)$) {18$^\circ$};
+        \draw ($(\centre)-(3,0)$) arc (180:234:3);
+        \node[font={\tiny}] at ($(\centre)+(-1.5,-0.75)$) {54$^\circ$};
+    \end{tikzpicture}
+\end{center}
+
+
+\begin{align*}
+cx &= centre\;x \\
+cy &= centre\;y \\
+r &= radius 
+\end{align*}
+
+\begin{center}
+\begin{tabular}{|l|l|l|} 
+  \hline
+  \textbf{Point} & \textbf{x} & \textbf{y} \\ 
+  \hline
+  1 & \(cx\)                    & \(cy - r\) \\
+  2 & \(cx + \cos 18 \times r\) & \(cy + \sin 18 \times r \) \\
+  3 & \(cx + \cos 54 \times r\) & \(cy - \sin 54 \times r\) \\
+  4 & \(cx - \cos 54 \times r\) & \(cy - \sin 54 \times r\) \\
+  5 & \(cx - \cos 18 \times r\) & \(cy + \sin 18 \times r\) \\ 
+  \hline
+\end{tabular}
+\end{center}
+
+
+\tikzmath
+{
+    coordinate \centre, \p1, \p2, \p3, \p4, \p5;    
+    \centre = (16.0,16.0);
+    \radius = 8.0; 
+    % horizontal and vertical distances of points from centre   
+    \h1 = cos(18)*\radius;
+    \v1 = sin(18)*\radius;
+    \h2 = cos(54)*\radius;
+    \v2 = sin(54)*\radius;
+    % calculate point coordinates
+    \p1 = (\centre) + (0.0,\radius);
+    \p2 = (\centre) + (\h1, \v1);
+    \p3 = (\centre) + (\h2,-\v2);
+    \p4 = (\centre) + (-\h2,-\v2);
+    \p5 = (\centre) + (-\h1, \v1);
+}
+
+\begin{center}
+    \begin{tikzpicture}[scale=0.4]
+        \draw(0,0)[blue!25] grid(32,32);
+        \draw[blue!75] (0,16) -- (32,16);
+        \draw[blue!75] (16,0) -- (16,32);
+        % fill with chosen colour
+        \path[fill][yellow] (\p1) -- (\p3) -- (\p5) -- (\p2) -- (\p4) -- (\p1);
+        % lines
+        \draw[red] (\p1) -- (\p3) -- (\p5) -- (\p2) -- (\p4) -- (\p1);
+    \end{tikzpicture}
+\end{center}
+
+
+\end{document}
